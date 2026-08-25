@@ -1,0 +1,115 @@
+# Crust Grant Proposal
+
+**Project Name:** Tau Verifier (tau-verifier)
+**Team Name:** Auriglyph / ProtoArchitect
+**Payment Address:** 0xeD4E80b8506224028f53746E28dD44BE689C7fF1
+**Receivable Token:** USDT / CRU
+
+> ⚠️ The combination of your GitHub account submitting the application and the payment address above will be your unique identifier during the program. Please keep them safe.  
+> ⚠️ When you submit an application for a Grant, You confirm that you have read these Terms and Conditions carefully and that you agree to be bound by them.
+
+---
+
+## Overview
+
+* **Project Name:** tau-verifier
+* **Brief Description:** A fully implemented, high-performance, `#![no_std]` zero-allocation cryptographic verification module written in Rust. The codebase is 100% operational, designed for validating topological accumulator proofs and block integrity in decentralized environments with $\mathcal{O}(1)$ complexity.
+* **Relation to Crust:** Provides an ultra-lightweight, zero-copy verification primitive that is fully engineered to integrate directly into Crust decentralized storage networks and client nodes, validating state inclusion and data integrity instantly without heap overhead.
+* **Why We Are Interested:** We are delivering a production-grade, post-quantum safe verification engine to supercharge the Crust ecosystem with trust-minimized node verification and ultra-low-latency proofs.
+
+---
+
+## Project Details
+
+* **Mockups/designs of any UI components:** N/A (Core protocol/library level component).
+* **Data models / API specifications of the core functionality:** Fully implemented and documented via Rust docstrings in the public API (`verify_block_integrity`, `verify_inclusion`, `peek_metadata`). Relies on zero-copy memory mapping (`mmap2`).
+* **Overview of the technology stack:** Rust (`#![no_std]`), `primitive-types`, `sha2`, target environments supporting WebAssembly (WASM) and native Substrate/Crust runtimes.
+* **Documentation of core components, protocols, architecture:** Fully maintained in the operational repository (`ProtoArchitect/ag-tau-verifier`), detailing the Topological Spiral Accumulator mechanics.
+* **PoC/MVP or other relevant prior work:** The core open-source repository `ProtoArchitect/ag-tau-verifier` is completely written, tested, and production-ready.
+
+---
+
+## Ecosystem Fit
+
+* **Where and how does your project fit into the ecosystem?** Acts as a drop-in foundational verification primitive at the protocol and client layer for instant cryptographic proof validation.
+* **What need(s) does your project meet?** Eliminates memory overhead, garbage collection pauses, and compute bottlenecks during proof verification in decentralized storage verification pipelines.
+* **Are there any other projects similar to yours in the IPFS/Crust ecosystem?** None featuring a zero-allocation topological spiral accumulator verifier optimized for this payload structure.
+* **If not, are there similar projects in related ecosystems?** Standard cryptographic verification crates exist, but `tau-verifier` is custom-architected for zero-copy, `#![no_std]` high-throughput execution.
+
+---
+
+## Team
+
+### Team members
+* **Name of team leader:** Mikhail Kostan (ProtoArchitect)
+* **Names of team members:** Mikhail Kostan
+
+### Contact
+* **Contact Name:** Mikhail Kostan
+* **Contact Email:** architect@auriglyph.com
+* **Website:** https://github.com/ProtoArchitect
+
+### Legal Structure
+* **Registered Address:** Bogotá, Colombia
+* **Registered Legal Entity:** Independent Developer / Architect
+
+### Team's experience
+Mikhail Kostan is a systems architect specializing in high-performance Rust frameworks, GPU-accelerated pipelines, and cryptographic protocol design. Extensive experience in developing zero-allocation memory-mapped engines and low-level data verification systems.
+
+### Team Code Repos
+* https://github.com/ProtoArchitect/ag-tau-verifier
+
+### Team LinkedIn Profiles
+* https://github.com/ProtoArchitect
+
+---
+
+## Development Roadmap
+
+* **Total Estimated Duration:** 2 months
+* **Full-Time Equivalent (FTE):** 1 FTE
+* **Total Costs:** 29,000 USD
+
+### Milestone 1 — Core Integration, Node Bridge & Zero-Allocation Verification
+
+* **Estimated Duration:** 1 month
+* **FTE:** 1
+* **Costs:** 16,000 USD
+
+| Number | Deliverable | Specification |
+| :--- | :--- | :--- |
+| **0a.** | License | Apache 2.0 |
+| **0b.** | Documentation | Complete technical documentation covering the fully implemented `tau-verifier` crate, memory-mapping mechanics (`mmap2`), and zero-allocation guarantees. |
+| **0c.** | Testing Guide | Comprehensive unit test suite, Known Answer Tests (KAT), and step-by-step instructions for executing `cargo test` on the production-ready codebase. |
+| **0d.** | Dockerfile | Containerized build environment for reproducible compilation and verification. |
+| **1.** | Production Crate Deployment | Official release of the fully functional `tau-verifier` codebase under Apache 2.0, verifying strict `#![no_std]` compliance. |
+| **2.** | Crust Node Integration Module | Deploy the operational integration bridge allowing Crust network nodes to execute `tau-verifier` natively for validating storage proofs at $\mathcal{O}(1)$ speed. |
+
+### Milestone 2 — WASM Optimization, Benchmarking & Ecosystem Rollout
+
+* **Estimated Duration:** 1 month
+* **FTE:** 1
+* **Costs:** 13,000 USD
+
+| Number | Deliverable | Specification |
+| :--- | :--- | :--- |
+| **0a.** | License | Apache 2.0 |
+| **0b.** | Documentation | Developer integration tutorials for deploying `tau-verifier` across decentralized node architectures. |
+| **0c.** | Testing Guide | Stress-testing suite simulating high-concurrency node validation scenarios under heavy network load. |
+| **0d.** | Dockerfile | Production-ready multi-stage Docker configuration for continuous benchmarking. |
+| **1.** | WASM Compilation & Light-Client Support | Finalize WASM bindings for `tau-verifier`, enabling secure browser and light-client verification within the Crust ecosystem. |
+| **2.** | Performance Telemetry & Benchmarks | Publish final benchmark reports proving zero heap allocation, sub-microsecond overhead, and high-throughput verification on target hardware. |
+
+---
+
+## Future Plans
+
+* **Short term:** Roll out `tau-verifier` integration across active Crust storage node setups, gather telemetry, and distribute WASM packages for client-side use.
+* **Long term:** Scale the cryptographic verification framework to support advanced recursive proof structures and maintain long-term core security updates.
+
+---
+
+## Additional Information
+
+* **External financial contributions:** None. Fully self-funded R&D resulting in a completed, operational codebase.
+* **Community/Contributors:** Delivered as an open-source public good under Apache 2.0 to empower the Crust and decentralized storage developer community.
